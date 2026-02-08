@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stage Network Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+  background:radial-gradient(circle at top,#123b5c,#061625);
+  color:#fff;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:bg 25s linear infinite;
+  z-index:-1;
+}
+@keyframes bg{to{background-position:400px 400px}}
+
+header{
+  text-align:center;
+  padding:24px;
+  font-size:36px;
+  font-weight:800;
+}
+
+/* TOP BAR */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1200px;
+  margin:0 auto 30px;
+  padding:0 20px;
+}
+
+.home-btn{
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  border:none;
+  color:#fff;
+  padding:12px 28px;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.home-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 35px rgba(124,58,237,.6);
+}
+
+.ip-box{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:#0b1e32;
+  padding:10px 16px;
+  border-radius:14px;
+}
+.ip-box span{font-weight:600}
+.ip-box button{
+  background:#22c55e;
+  border:none;
+  padding:6px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* CONTENT */
+.container{max-width:1200px;margin:auto;padding:20px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:linear-gradient(180deg,#102a44,#0b1e32);
+  border-radius:18px;
+  padding:30px;
+  position:relative;
+  transition:.35s;
+  cursor:pointer;
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 30px 60px rgba(0,0,0,.7);
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  left:0;top:0;
+  width:6px;height:100%;
+  background:linear-gradient(#a78bfa,#7c3aed);
+}
+
+.arrow{
+  position:absolute;
+  right:26px;
+  bottom:26px;
+  font-size:28px;
+  animation:arrow 1.5s infinite;
+}
+@keyframes arrow{50%{transform:translateX(6px)}}
+
+.rank-icon{font-size:44px;margin-bottom:10px}
+.price{color:#22c55e;font-weight:700;font-size:20px;margin-top:10px}
+
+.hidden{display:none}
+
+.footer{
+  margin-top:60px;
+  text-align:center;
+  font-size:11px;
+  opacity:.5;
+}
+
+/* DISCORD FLOAT */
+.discord{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:56px;height:56px;
+  background:#5865F2;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 14px 30px rgba(88,101,242,.7);
+}
+.discord img{width:28px}
+.discord:hover{transform:scale(1.08)}
+</style>
+</head>
+
+<body>
+
+<header>Stage Network Store</header>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <button class="home-btn" onclick="home()">Home</button>
+
+  <div class="ip-box">
+    <span id="ip">play.stagenetwork.net</span>
+    <button onclick="copyIP()">Copy IP</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+  <p style="text-align:center;max-width:850px;margin:0 auto 35px;opacity:.85;">
+    <b>Welcome to the Official Stage Network Store!</b><br><br>
+    Enter the only reliable marketplace to enhance your Stage Network experience.
+    Our store offers exclusive ranks that unlock special perks, commands,
+    and recognition in-game. Every purchase directly supports server performance,
+    new features, and continuous development.
+  </p>
+
+  <div class="grid">
+    <div class="card" onclick="ranks()">
+      <h2>View Ranks</h2>
+      <p>Explore all premium ranks</p>
+      <div class="arrow">➜</div>
+    </div>
+
+    <div class="card" onclick="support()">
+      <h2>Support</h2>
+      <p>Need help? Join Discord</p>
+      <div class="arrow">➜</div>
+    </div>
+  </div>
+</div>
+
+<!-- RANKS -->
+<div id="ranks" class="hidden">
+  <div class="grid">
+
+    <div class="card">
+      <div class="rank-icon">🔥</div>
+      <h2>VIP</h2>
+      <p>Starter perks & kits</p>
+      <div class="price">₹99</div>
+    </div>
+
+    <div class="card">
+      <div class="rank-icon">🗡️</div>
+      <h2>Supreme</h2>
+      <p>Powerful PvP perks</p>
+      <div class="price">₹250</div>
+    </div>
+
+    <div class="card">
+      <div class="rank-icon">⭐</div>
+      <h2>Elite</h2>
+      <p>Premium features</p>
+      <div class="price">₹450</div>
+    </div>
+
+    <div class="card">
+      <div class="rank-icon">👑</div>
+      <h2>God</h2>
+      <p>All perks unlocked</p>
+      <div class="price">₹750</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Not affiliated with Mojang Studios or Microsoft.
+</div>
+
+</div>
+
+<!-- FLOATING DISCORD -->
+<div class="discord" onclick="window.open('https://discord.gg/YUC8Q2nW','_blank')">
+  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg">
+</div>
+
+<script>
+function home(){
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("ranks").classList.add("hidden");
+}
+function ranks(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("ranks").classList.remove("hidden");
+}
+function support(){
+  window.open("https://discord.gg/YUC8Q2nW","_blank");
+}
+function copyIP(){
+  navigator.clipboard.writeText("play.stagenetwork.net");
+  alert("Server IP copied!");
+}
+</script>
+
+</body>
+</html>
